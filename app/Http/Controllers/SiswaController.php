@@ -11,7 +11,8 @@ class SiswaController extends Controller
      */
     public function index()
     {
-        //
+        $siswas = siswa::all();
+        return view('datasiswa', compact('siswas'));
     }
 
     /**
@@ -19,7 +20,7 @@ class SiswaController extends Controller
      */
     public function create()
     {
-        //
+        return view('tambahsiswa');
     }
 
     /**
@@ -27,7 +28,18 @@ class SiswaController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'nama' => 'required',
+            'kelas' => 'required',
+            'jurusan' => 'required',
+            'jenis_kelamin' => 'required',
+            'no_hp' => 'required',
+        ]);
+
+        siswa::create($request->all());
+
+        return redirect()->route('datasiswa')
+                        ->with('Sukses','Siswa Berhasil Ditambahkan.');
     }
 
     /**
@@ -35,7 +47,8 @@ class SiswaController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $siswa = siswa::findOrFail($id);
+        return view('detailsiswa', compact('siswa'));
     }
 
     /**
@@ -43,7 +56,8 @@ class SiswaController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $siswa = siswa::findOrFail($id);
+        return view('editsiswa', compact('siswa'));
     }
 
     /**
@@ -51,7 +65,19 @@ class SiswaController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $request->validate([
+            'nama' => 'required',
+            'kelas' => 'required',
+            'jurusan' => 'required',
+            'jenis_kelamin' => 'required',
+            'no_hp' => 'required',
+        ]);
+
+        $siswa = siswa::find($id);
+        $siswa->update($request->all());
+
+        return redirect()->route('siswa.index')
+                        ->with('sukses','Siswa Berhasil Diedit');
     }
 
     /**
@@ -59,6 +85,10 @@ class SiswaController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $siswa = siswa::findOrFail($id);
+        $siswa->delete();
+
+        return redirect()->route('siswa.index')
+                        ->with('sukses','Siswa berhasil dihapus');
     }
 }

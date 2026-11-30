@@ -11,7 +11,8 @@ class ObatController extends Controller
      */
     public function index()
     {
-        //
+        $obats = obat::all();
+        return view('dataobat', compact('obats'));
     }
 
     /**
@@ -19,7 +20,7 @@ class ObatController extends Controller
      */
     public function create()
     {
-        //
+        return view('tambahobat');
     }
 
     /**
@@ -27,7 +28,18 @@ class ObatController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'nama_obat' => 'required',
+            'kategori' => 'required',
+            'jumlah_stok' => 'required|integer',
+            'satuan' => 'required',
+            'tanggal_kadaluarsa' => 'required|date',
+        ]);
+
+        obat::create($request->all());
+
+        return redirect()->route('dataobat')
+                        ->with('sukses','Obat Berhasil Ditambahkan.');
     }
 
     /**
@@ -35,7 +47,8 @@ class ObatController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $obat = obat::findOrFail($id);
+        return view('detailobat', compact('obat'));
     }
 
     /**
@@ -43,7 +56,8 @@ class ObatController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $obat = obat::findOrFail($id);
+        return view('editobat', compact('obat'));
     }
 
     /**
@@ -51,7 +65,19 @@ class ObatController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $request->validate([
+            'nama_obat' => 'required',
+            'kategori' => 'required',
+            'jumlah_stok' => 'required|integer',
+            'satuan' => 'required',
+            'tanggal_kadaluarsa' => 'required|date',
+        ]);
+
+        $obat = obat::findOrFail($id);
+        $obat->update($request->all());
+
+        return redirect()->route('dataobat')
+                        ->with('sukses','Obat Berhasil Diedit.');
     }
 
     /**
@@ -59,6 +85,10 @@ class ObatController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $obat = obat::findOrFail($id);
+        $obat->delete();
+
+        return redirect()->route('dataobat')
+                        ->with('sukses','Obat Berhasil Dihapus.');
     }
 }

@@ -11,7 +11,8 @@ class KunjunganController extends Controller
      */
     public function index()
     {
-        //
+        $kunjungans = kunjungan::all();
+        return view('datakunjungan', compact('kunjungans'));
     }
 
     /**
@@ -19,7 +20,7 @@ class KunjunganController extends Controller
      */
     public function create()
     {
-        //
+        return view('tambahkunjungan');
     }
 
     /**
@@ -27,7 +28,18 @@ class KunjunganController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'siswa_id' => 'required',
+            'obat_id' => 'required',
+            'tanggal_kunjungan' => 'required|date',
+            'keluhan' => 'required',
+            'jumlah_obat' => 'required|integer',
+        ]);
+
+        kunjungan::create($request->all());
+
+        return redirect()->route('datakunjungan')
+                        ->with('sukses','Kunjungan Berhasil Ditambahkan.');
     }
 
     /**
@@ -35,7 +47,8 @@ class KunjunganController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $kunjungan = kunjungan::findOrFail($id);
+        return view('detailkunjungan', compact('kunjungan'));
     }
 
     /**
@@ -43,7 +56,8 @@ class KunjunganController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $kunjungan = kunjungan::findOrFail($id);
+        return view('editkunjungan', compact('kunjungan'));
     }
 
     /**
@@ -51,7 +65,19 @@ class KunjunganController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $request->validate([
+            'siswa_id' => 'required',
+            'obat_id' => 'required',
+            'tanggal_kunjungan' => 'required|date',
+            'keluhan' => 'required',
+            'jumlah_obat' => 'required|integer',
+        ]);
+
+        $kunjungan = kunjungan::findOrFail($id);
+        $kunjungan->update($request->all());
+
+        return redirect()->route('datakunjungan')
+                        ->with('sukses','Kunjungan Berhasil Diperbarui.');
     }
 
     /**
@@ -59,6 +85,10 @@ class KunjunganController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $kunjungan = kunjungan::findOrFail($id);
+        $kunjungan->delete();
+
+        return redirect()->route('datakunjungan')
+                        ->with('sukses','Kunjungan Berhasil Dihapus.');
     }
 }
