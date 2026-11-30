@@ -313,6 +313,65 @@
     }
 }
 
+/* ================= DASHBOARD SUMMARY CARDS ================= */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.5rem;
+    background-color: #ffffff;
+    border: 1px solid #e4e4e7;
+    border-radius: 14px;
+    text-decoration: none;
+    box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.05);
+    transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.stat-card:hover {
+    border-color: #a1a1aa;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.08);
+}
+
+.stat-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #71717a;
+}
+
+.stat-value {
+    margin: 0.65rem 0 1rem;
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: #18181b;
+}
+
+.stat-link {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #52525b;
+}
+
+.stat-card:hover .stat-link {
+    color: #18181b;
+}
+
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 </style>
 
     </head>
