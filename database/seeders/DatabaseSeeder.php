@@ -26,39 +26,25 @@ class DatabaseSeeder extends Seeder
         // 2. Data Siswa
         $dataSiswa = [
             [
-                'nama' => 'Ahmad Rizky Pratama',
+                'nama' => 'Ahmad Fauzan',
                 'kelas' => 'XI',
-                'jurusan' => 'RPL',
+                'jurusan' => 'PPLG 1',
                 'jenis_kelamin' => 'L',
                 'no_hp' => '081234567890',
             ],
             [
-                'nama' => 'Siti Aisyah Putri',
+                'nama' => 'Rizky Pratama',
                 'kelas' => 'XI',
-                'jurusan' => 'TKJ',
-                'jenis_kelamin' => 'P',
+                'jurusan' => 'PPLG 2',
+                'jenis_kelamin' => 'L',
                 'no_hp' => '082198765432',
             ],
             [
-                'nama' => 'Muhammad Naufal Hakim',
-                'kelas' => 'X',
-                'jurusan' => 'RPL',
-                'jenis_kelamin' => 'L',
-                'no_hp' => '085245678901',
-            ],
-            [
-                'nama' => 'Nabila Zahra Khairunnisa',
-                'kelas' => 'XII',
-                'jurusan' => 'DKV',
+                'nama' => 'Dinda Putri',
+                'kelas' => 'XI',
+                'jurusan' => 'PPLG 1',
                 'jenis_kelamin' => 'P',
-                'no_hp' => '081356789012',
-            ],
-            [
-                'nama' => 'Dimas Aditya Saputra',
-                'kelas' => 'X',
-                'jurusan' => 'TKJ',
-                'jenis_kelamin' => 'L',
-                'no_hp' => '087812345678',
+                'no_hp' => '085245678901',
             ],
         ];
 
@@ -70,39 +56,25 @@ class DatabaseSeeder extends Seeder
         // 3. Data Obat
         $dataObat = [
             [
-                'nama_obat' => 'Paracetamol 500mg',
-                'kategori' => 'Analgesik & Antipiretik',
+                'nama_obat' => 'Paracetamol',
+                'kategori' => 'Obat Demam',
                 'jumlah_stok' => 50,
-                'satuan' => 'Tablet',
+                'satuan' => 'tablet',
                 'tanggal_kadaluarsa' => '2027-08-15',
             ],
             [
-                'nama_obat' => 'Antasida Doen',
-                'kategori' => 'Obat Lambung',
+                'nama_obat' => 'Antasida',
+                'kategori' => 'Obat Maag',
                 'jumlah_stok' => 30,
-                'satuan' => 'Tablet',
+                'satuan' => 'tablet',
                 'tanggal_kadaluarsa' => '2027-11-20',
             ],
             [
-                'nama_obat' => 'Betadine Antiseptic 30ml',
-                'kategori' => 'Obat Luar / P3K',
-                'jumlah_stok' => 15,
-                'satuan' => 'Botol',
-                'tanggal_kadaluarsa' => '2028-03-10',
-            ],
-            [
-                'nama_obat' => 'Minyak Kayu Putih 60ml',
-                'kategori' => 'Obat Luar',
-                'jumlah_stok' => 20,
-                'satuan' => 'Botol',
+                'nama_obat' => 'Plester Luka',
+                'kategori' => 'Perlengkapan P3K',
+                'jumlah_stok' => 100,
+                'satuan' => 'pcs',
                 'tanggal_kadaluarsa' => '2028-06-01',
-            ],
-            [
-                'nama_obat' => 'Promag',
-                'kategori' => 'Obat Lambung',
-                'jumlah_stok' => 40,
-                'satuan' => 'Strip',
-                'tanggal_kadaluarsa' => '2027-09-30',
             ],
         ];
 
@@ -111,7 +83,7 @@ class DatabaseSeeder extends Seeder
             $obats[] = Obat::create($obat);
         }
 
-        // 4. Data Kunjungan (otomatis mengambil ID dari siswa & obat yang baru dibuat)
+        // 4. Data Kunjungan (terhubung ke 3 siswa & 3 obat di atas)
         $dataKunjungan = [
             [
                 'siswa_id' => $siswas[0]->id,
@@ -129,24 +101,10 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'siswa_id' => $siswas[2]->id,
-                'obat_id' => $obats[2]->id, // Betadine
+                'obat_id' => $obats[2]->id, // Plester Luka
                 'tanggal_kunjungan' => '2026-11-27',
-                'keluhan' => 'Luka gores di lutut setelah olahraga',
+                'keluhan' => 'Luka gores ringan di tangan',
                 'jumlah_obat' => 1,
-            ],
-            [
-                'siswa_id' => $siswas[3]->id,
-                'obat_id' => $obats[3]->id, // Minyak Kayu Putih
-                'tanggal_kunjungan' => '2026-11-28',
-                'keluhan' => 'Mual dan masuk angin',
-                'jumlah_obat' => 1,
-            ],
-            [
-                'siswa_id' => $siswas[4]->id,
-                'obat_id' => $obats[0]->id, // Paracetamol
-                'tanggal_kunjungan' => '2026-11-30',
-                'keluhan' => 'Sakit kepala ringan',
-                'jumlah_obat' => 2,
             ],
         ];
 

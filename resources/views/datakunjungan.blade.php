@@ -4,8 +4,8 @@
     <section class="siswa-section">
         <div class="siswa-header">
             <div>
-                <h1 class="siswa-title">Data Siswa</h1>
-                <p class="siswa-subtitle">Daftar siswa terdaftar beserta pengelolaan data.</p>
+                <h1 class="siswa-title">Data Kunjungan</h1>
+                <p class="siswa-subtitle">Daftar kunjungan terdaftar beserta pengelolaan data.</p>
             </div>
             <a href="{{ route('kunjungan.create') }}" class="btn-aksi btn-tambah">+ Tambah Kunjungan</a>
         </div>
