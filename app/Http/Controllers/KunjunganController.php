@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Kunjungan;
 
 class KunjunganController extends Controller
 {
@@ -11,7 +12,7 @@ class KunjunganController extends Controller
      */
     public function index()
     {
-        $kunjungans = kunjungan::all();
+        $kunjungans = Kunjungan::all();
         return view('datakunjungan', compact('kunjungans'));
     }
 

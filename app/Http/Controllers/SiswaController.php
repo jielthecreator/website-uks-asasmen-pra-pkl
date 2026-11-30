@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Siswa;
 
 class SiswaController extends Controller
 {
@@ -11,7 +12,7 @@ class SiswaController extends Controller
      */
     public function index()
     {
-        $siswas = siswa::all();
+        $siswas = Siswa::all();
         return view('datasiswa', compact('siswas'));
     }
 

@@ -4,11 +4,17 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class kunjungan extends Model
+class Kunjungan extends Model
 {
-    protected $fillable = ['siswa_id', 
-    'obat_id', 
-    'tanggal_kunjungan', 
-    'keluhan',
-     'jumlah_obat'];
+    protected $guarded = [ ];
+
+    public function siswa()
+    {
+        return $this->belongsTo(Siswa::class);
+    }
+
+    public function obat()
+    {
+        return $this->belongsTo(Obat::class);
+    }
 }
