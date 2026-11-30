@@ -7,7 +7,7 @@
                 <h1 class="siswa-title">Data Siswa</h1>
                 <p class="siswa-subtitle">Daftar siswa terdaftar beserta pengelolaan data.</p>
             </div>
-            <a href="{{ route('siswa.create') }}" class="btn-aksi btn-tambah">+ Tambah Siswa</a>
+            <a href="{{ route('kunjungan.create') }}" class="btn-aksi btn-tambah">+ Tambah Kunjungan</a>
         </div>
 
         <div class="table-card">
@@ -15,10 +15,9 @@
                 <thead>
                     <tr>
                         <th>Nama Siswa</th>
-                        <th>Nama Obat</th>
+                        <th>Obat yang Diberikan</th>
                         <th>Tanggal Kunjungan</th>
                         <th>Keluhan</th>
-                        <th>Jumlah Obat</th>
                         <th>Action</th>
                     </tr>
                 </thead>
@@ -28,10 +27,11 @@
                         
                         <td class="cell-nama">{{ $kunjungan->siswa->nama }}</td>
                         <td>
-                            <span class="badge-kelas">{{ $kunjungan->obat->kategori }}</span>
+                            <span class="badge-kelas">{{ $kunjungan->obat->nama_obat }}</span>
                         </td>
-                        <td>{{ $kunjungan->obat->jumlah_stok }}</td>
-                        <td class="cell-mono">{{ $kunjungan->obat->satuan }}</td>
+                        <td>{{ $kunjungan->tanggal_kunjungan }}</td>
+                        <td class="cell-mono">{{ $kunjungan->keluhan }}</td>
+                        
                         <td>
                             <div class="action-group">
                                 

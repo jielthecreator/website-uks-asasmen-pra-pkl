@@ -10,5 +10,6 @@ class Obat extends Model
     'kategori', 
     'jumlah_stok', 
     'satuan',
+    'gambar',
      'tanggal_kadaluarsa'];
 }

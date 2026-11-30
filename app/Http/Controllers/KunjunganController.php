@@ -2,94 +2,77 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Kunjungan;
+use App\Models\Obat;
+use App\Models\Siswa;
+use Illuminate\Http\Request;
 
 class KunjunganController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        $kunjungans = Kunjungan::all();
+        $kunjungans = Kunjungan::with(['siswa', 'obat'])->latest()->get();
         return view('datakunjungan', compact('kunjungans'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        return view('tambahkunjungan');
+        $siswas = Siswa::all();
+        $obats  = Obat::all();
+
+        return view('tambahkunjungan', compact('siswas', 'obats'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        $request->validate([
-            'siswa_id' => 'required',
-            'obat_id' => 'required',
+        $validated = $request->validate([
+            'siswa_id'          => 'required|exists:siswas,id',
+            'obat_id'           => 'required|exists:obats,id',
             'tanggal_kunjungan' => 'required|date',
-            'keluhan' => 'required',
-            'jumlah_obat' => 'required|integer',
+            'keluhan'           => 'required',
+            'jumlah_obat'       => 'required|integer|min:1',
         ]);
 
-        kunjungan::create($request->all());
+        Kunjungan::create($validated);
 
-        return redirect()->route('datakunjungan')
-                        ->with('sukses','Kunjungan Berhasil Ditambahkan.');
+        return redirect()->route('kunjungan.index')
+            ->with('sukses', 'Data kunjungan berhasil ditambahkan.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        $kunjungan = kunjungan::findOrFail($id);
-        return view('detailkunjungan', compact('kunjungan'));
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(string $id)
     {
-        $kunjungan = kunjungan::findOrFail($id);
-        return view('editkunjungan', compact('kunjungan'));
+        $kunjungan = Kunjungan::findOrFail($id);
+        $siswas    = Siswa::all();
+        $obats     = Obat::all();
+
+        // Jika form edit memakai file tambahkunjungan.blade.php, biarkan 'tambahkunjungan'.
+        // Jika pakai file terpisah, ubah jadi 'editkunjungan'.
+        return view('tambahkunjungan', compact('kunjungan', 'siswas', 'obats'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, string $id)
     {
-        $request->validate([
-            'siswa_id' => 'required',
-            'obat_id' => 'required',
+        $validated = $request->validate([
+            'siswa_id'          => 'required|exists:siswas,id',
+            'obat_id'           => 'required|exists:obats,id',
             'tanggal_kunjungan' => 'required|date',
-            'keluhan' => 'required',
-            'jumlah_obat' => 'required|integer',
+            'keluhan'           => 'required',
+            'jumlah_obat'       => 'required|integer|min:1',
         ]);
 
-        $kunjungan = kunjungan::findOrFail($id);
-        $kunjungan->update($request->all());
+        $kunjungan = Kunjungan::findOrFail($id);
+        $kunjungan->update($validated);
 
-        return redirect()->route('datakunjungan')
-                        ->with('sukses','Kunjungan Berhasil Diperbarui.');
+        return redirect()->route('kunjungan.index')
+            ->with('sukses', 'Data kunjungan berhasil diedit.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(string $id)
     {
-        $kunjungan = kunjungan::findOrFail($id);
+        $kunjungan = Kunjungan::findOrFail($id);
         $kunjungan->delete();
 
-        return redirect()->route('datakunjungan')
-                        ->with('sukses','Kunjungan Berhasil Dihapus.');
+        return redirect()->route('kunjungan.index')
+            ->with('sukses', 'Data kunjungan berhasil dihapus.');
     }
 }

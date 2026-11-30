@@ -4,17 +4,16 @@
     <section class="siswa-section">
         <div class="siswa-header">
             <div>
-                <h1 class="siswa-title">Data Siswa</h1>
-                <p class="siswa-subtitle">Daftar siswa terdaftar beserta pengelolaan data.</p>
+                <h1 class="siswa-title">Data Obat</h1>
+                <p class="siswa-subtitle">Daftar obat terdaftar beserta pengelolaan data.</p>
             </div>
-            <a href="{{ route('siswa.create') }}" class="btn-aksi btn-tambah">+ Tambah Siswa</a>
+            <a href="{{ route('obat.create') }}" class="btn-aksi btn-tambah">+ Tambah Obat</a>
         </div>
 
         <div class="table-card">
             <table class="siswa-table">
                 <thead>
                     <tr>
-                        <th>Gambar</th>
                         <th>Nama Obat</th>
                         <th>Kategori</th>
                         <th>Stok</th>
@@ -25,9 +24,7 @@
                 <tbody>
                     @forelse ($obats as $obat)
                     <tr>
-                        <td class="cell-gambar">
-                            <img src="{{ asset('images/obat.jpg') }}" alt="Gambar Obat" class="gambar-siswa">
-                        </td>
+                        
                         <td class="cell-nama">{{ $obat->nama_obat }}</td>
                         <td>
                             <span class="badge-kelas">{{ $obat->kategori }}</span>

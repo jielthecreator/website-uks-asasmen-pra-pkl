@@ -210,6 +210,109 @@
     }
 }
 
+/* ================= FORM TAMBAH / EDIT ================= */
+.form-section {
+    max-width: 680px;
+    margin: 2.5rem auto;
+    padding: 0 1.25rem;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #18181b;
+}
+
+.form-header {
+    margin-bottom: 1.5rem;
+}
+
+.form-card {
+    background-color: #ffffff;
+    border: 1px solid #e4e4e7;
+    border-radius: 14px;
+    padding: 1.75rem;
+    box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.05);
+}
+
+.siswa-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.form-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #27272a;
+}
+
+.form-input,
+.form-select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.9rem;
+    font-family: inherit;
+    color: #18181b;
+    background-color: #ffffff;
+    border: 1px solid #d4d4d8;
+    border-radius: 8px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-input::placeholder {
+    color: #a1a1aa;
+}
+
+.form-input:focus,
+.form-select:focus {
+    outline: none;
+    border-color: #18181b;
+    box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.08);
+}
+
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid #f4f4f5;
+}
+
+.btn-batal {
+    background-color: #ffffff;
+    color: #52525b;
+    border-color: #d4d4d8;
+    padding: 0.65rem 1.1rem;
+    font-size: 0.85rem;
+}
+
+.btn-batal:hover {
+    background-color: #f4f4f5;
+    color: #18181b;
+}
+
+@media (max-width: 640px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .form-card {
+        padding: 1.25rem;
+    }
+}
+
 </style>
 
     </head>
